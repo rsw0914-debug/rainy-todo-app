@@ -1,0 +1,29 @@
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+*.env
+*token*
+*secret*
+pat.*
+*.pat
+.pat*
+*pat*.json
+*pat*.txt
+!.gitignore
+
+# User Data & Backups (stored in separate private GitHub repo only)
+data.json
+*.data.json
+*backup*.json
+user-data*.json
+data/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & temporary debug outputs
+*.log
+tmp/

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="peach" data-font="gothic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#DFB8A6" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Rainy To-Do-List" />
+  <title>Rainy To-Do-List</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="desk-shell">
+    <!-- Top Toolbar -->
+    <header class="top-toolbar">
+      <div class="toolbar-brand">
+        <h1 class="app-title">Rainy To-Do-List</h1>
+      </div>
+
+      <!-- Desktop Style & Sync Controls -->
+      <div class="toolbar-controls">
+        <div class="desktop-style-controls">
+          <label class="font-pill" for="fontSelectDesktop">
+            <span class="font-pill-label">글씨체</span>
+            <select id="fontSelectDesktop" class="font-select" aria-label="글씨체">
+              <option value="gothic">고딕</option>
+              <option value="dodum">고운돋움</option>
+              <option value="gaegu">손글씨</option>
+              <option value="jua">둥근체</option>
+              <option value="serif">명조</option>
+            </select>
+          </label>
+
+          <div class="theme-group" role="group" aria-label="테마">
+            <button type="button" class="theme-pill" data-theme-choice="peach">피치</button>
+            <button type="button" class="theme-pill" data-theme-choice="mint">민트</button>
+            <button type="button" class="theme-pill" data-theme-choice="lavender">라벤더</button>
+            <button type="button" class="theme-pill" data-theme-choice="butter">버터</button>
+          </div>
+        </div>
+
+        <!-- Mobile Compact Icon Buttons -->
+        <button
+          type="button"
+          id="btnStyleModal"
+          class="icon-action-btn mobile-only-btn"
+          aria-label="테마 및 글씨체"
+          title="테마 · 글씨체"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.6 0 4.7-2 4.7-4.6C22 6.2 17.5 3 12 3Z" />
+            <circle cx="8" cy="10.5" r="1" fill="currentColor" stroke="none" />
+            <circle cx="11.5" cy="7.5" r="1" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="btnSyncModal"
+          class="icon-action-btn sync-trigger-btn"
+          aria-label="동기화"
+          title="동기화"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17.3 8.5 4 4 0 0 1 17.5 19Z" />
+            <path d="M9.5 14l2.5-2.5L14.5 14" />
+            <path d="M12 11.5v5" />
+          </svg>
+          <span class="sync-status-dot" id="syncStatusDot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 6-Ring Binder (PC) / Single Grid Sheet (Mobile) -->
+    <main class="binder-cover">
+      <div class="binder-spread">
+        <!-- Left Page (35% PC): Calendar, Stickers Accordion, Post-it Memo -->
+        <section class="binder-page binder-left" aria-label="달력과 메모">
+          <div class="tape tape-left" aria-hidden="true"></div>
+
+          <section class="calendar-card" aria-label="달력">
+            <div class="cal-top-row">
+              <div class="cal-month-group">
+                <button type="button" id="btnCalPrevMobile" class="cal-inline-nav mobile-cal-nav" aria-label="이전 기간">&lt;</button>
+                <h2 id="calMonthTitle" class="cal-month-title">2026년 12월</h2>
+                <button type="button" id="btnCalNextMobile" class="cal-inline-nav mobile-cal-nav" aria-label="다음 기간">&gt;</button>
+              </div>
+              <div class="segmented-control cal-mode-switch" role="group" aria-label="달력 보기">
+                <button type="button" class="seg-btn" id="btnModeMonth" data-cal-mode="month">월간</button>
+                <button type="button" class="seg-btn" id="btnModeWeek" data-cal-mode="week">주간</button>
+              </div>
+            </div>
+
+            <div class="cal-nav-row">
+              <button type="button" id="btnCalPrev" class="nav-square-btn" aria-label="이전">&lt;</button>
+              <button type="button" id="btnCalToday" class="nav-today-btn">오늘</button>
+              <button type="button" id="btnCalNext" class="nav-square-btn" aria-label="다음">&gt;</button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span class="wd-sun">일</span>
+              <span>월</span>
+              <span>화</span>
+              <span>수</span>
+              <span>목</span>
+              <span>금</span>
+              <span class="wd-sat">토</span>
+            </div>
+
+            <div id="calendarGrid" class="cal-grid" role="grid" aria-label="날짜 선택"></div>
+          </section>
+
+          <section class="sticker-accordion" aria-label="스티커">
+            <button
+              type="button"
+              id="btnStickerToggle"
+              class="sticker-toggle-btn"
+              aria-expanded="false"
+              aria-controls="stickerDrawer"
+            >
+              <span class="sticker-toggle-label">스티커</span>
+              <span class="sticker-toggle-caret" aria-hidden="true">▼</span>
+            </button>
+            <div id="stickerDrawer" class="sticker-drawer" hidden>
+              <div id="stickerCategoryTabs" class="sticker-cat-tabs" role="tablist" aria-label="스티커 카테고리"></div>
+              <div id="stickerPaletteGrid" class="sticker-palette-grid" role="tabpanel"></div>
+            </div>
+          </section>
+
+          <section class="memo-card" aria-label="오늘의 한줄 메모">
+            <div class="memo-header">
+              <span class="memo-label">오늘의 한줄 메모</span>
+              <div id="memoDateLabel" class="memo-date">2026. 12. 24 (목)</div>
+            </div>
+            <div class="memo-divider" aria-hidden="true"></div>
+            <textarea
+              id="memoTextarea"
+              class="memo-textarea"
+              rows="4"
+              placeholder="메모 입력..."
+              aria-label="오늘의 한줄 메모"
+            ></textarea>
+          </section>
+        </section>
+
+        <!-- Center 6-Ring Binder Spine (PC/Tablet) -->
+        <div class="binder-spine" aria-hidden="true">
+          <div class="ring-pair">
+            <div class="binder-ring"><span class="hole hole-l"></span><span class="metal"></span><span class="hole hole-r"></span></div>
+            <div class="binder-ring"><span class="hole hole-l"></span><span class="metal"></span><span class="hole hole-r"></span></div>
+          </div>
+          <div class="ring-pair">
+            <div class="binder-ring"><span class="hole hole-l"></span><span class="metal"></span><span class="hole hole-r"></span></div>
+            <div class="binder-ring"><span class="hole hole-l"></span><span class="metal"></span><span class="hole hole-r"></span></div>
+          </div>
+          <div class="ring-pair">
+            <div class="binder-ring"><span class="hole hole-l"></span><span class="metal"></span><span class="hole hole-r"></span></div>
+            <div class="binder-ring"><span class="hole hole-l"></span><span class="metal"></span><span class="hole hole-r"></span></div>
+          </div>
+        </div>
+
+        <!-- Right Page (65% PC): Date Header, Attached Stickers, Composer, Todos -->
+        <section class="binder-page binder-right" aria-label="할 일 목록">
+          <div class="tape tape-right" aria-hidden="true"></div>
+
+          <header class="date-header">
+            <div class="date-heading-wrap">
+              <h2 id="selectedDateMain" class="date-heading-main">12월 24일</h2>
+              <span id="selectedDateWeekday" class="date-heading-weekday">목요일</span>
+            </div>
+            <div class="date-nav-group">
+              <button type="button" id="btnDayPrev" class="nav-square-btn" aria-label="이전 날짜">&lt;</button>
+              <button type="button" id="btnDayToday" class="nav-today-btn is-accent">오늘</button>
+              <button type="button" id="btnDayNext" class="nav-square-btn" aria-label="다음 날짜">&gt;</button>
+            </div>
+          </header>
+
+          <!-- Attached Stickers for Selected Date -->
+          <div id="attachedStickersBar" class="attached-stickers" aria-label="붙인 스티커" hidden></div>
+
+          <!-- To-Do Composer -->
+          <form id="todoComposerForm" class="todo-composer" autocomplete="off">
+            <div class="composer-controls-left">
+              <div class="segmented-control todo-type-switch" role="group" aria-label="할 일 유형">
+                <button type="button" class="seg-btn is-active" id="btnTypeToday" data-todo-type="today">오늘만</button>
+                <button type="button" class="seg-btn" id="btnTypeCarryover" data-todo-type="carryover">이월</button>
+              </div>
+              <div class="icon-picker-wrap">
+                <button
+                  type="button"
+                  id="btnTodoIconPicker"
+                  class="todo-icon-trigger"
+                  aria-label="아이콘 선택"
+                  aria-expanded="false"
+                  aria-controls="todoIconPopover"
+                ></button>
+                <div id="todoIconPopover" class="icon-popover" hidden role="dialog" aria-label="아이콘 선택">
+                  <div class="icon-popover-top">
+                    <div id="todoIconCatTabs" class="sticker-cat-tabs"></div>
+                    <button type="button" id="btnTodoIconNone" class="icon-clear-btn">없음</button>
+                  </div>
+                  <div id="todoIconGrid" class="sticker-palette-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="composer-input-row">
+              <input
+                type="text"
+                id="todoInput"
+                class="todo-input"
+                placeholder="할 일 입력..."
+                aria-label="할 일 입력"
+                maxlength="160"
+              />
+              <button type="submit" id="btnAddTodo" class="add-todo-btn" aria-label="추가">+</button>
+            </div>
+          </form>
+
+          <!-- Main To-Do Sections -->
+          <div class="todo-lists">
+            <section class="todo-section" aria-label="오늘만 할 일">
+              <div class="section-header">
+                <span class="section-pill pill-today">오늘만</span>
+                <span id="countToday" class="section-count">0</span>
+              </div>
+              <ul id="listToday" class="todo-list"></ul>
+            </section>
+
+            <section class="todo-section" aria-label="이월 할 일">
+              <div class="section-header">
+                <span class="section-pill pill-carryover">이월</span>
+                <span id="countCarryover" class="section-count">0</span>
+              </div>
+              <ul id="listCarryover" class="todo-list"></ul>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Style Modal (Theme + Font) -->
+  <div id="styleModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog style-modal" role="dialog" aria-modal="true" aria-labelledby="styleModalTitle">
+      <div class="modal-head">
+        <h3 id="styleModalTitle" class="modal-title">테마 · 글씨체</h3>
+        <button type="button" id="btnCloseStyleModal" class="modal-close-btn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-field-block">
+          <span class="modal-field-label">테마</span>
+          <div class="modal-pill-grid" id="mobileThemeGroup">
+            <button type="button" class="theme-pill" data-theme-choice="peach">피치</button>
+            <button type="button" class="theme-pill" data-theme-choice="mint">민트</button>
+            <button type="button" class="theme-pill" data-theme-choice="lavender">라벤더</button>
+            <button type="button" class="theme-pill" data-theme-choice="butter">버터</button>
+          </div>
+        </div>
+        <div class="modal-field-block">
+          <span class="modal-field-label">글씨체</span>
+          <div class="modal-pill-grid" id="mobileFontGroup">
+            <button type="button" class="font-choice-pill" data-font-choice="gothic">고딕</button>
+            <button type="button" class="font-choice-pill" data-font-choice="dodum">고운돋움</button>
+            <button type="button" class="font-choice-pill" data-font-choice="gaegu">손글씨</button>
+            <button type="button" class="font-choice-pill" data-font-choice="jua">둥근체</button>
+            <button type="button" class="font-choice-pill" data-font-choice="serif">명조</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Private Repo Sync & Backup Modal -->
+  <div id="syncModalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog sync-modal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+      <div class="modal-head">
+        <h3 id="syncModalTitle" class="modal-title">동기화</h3>
+        <button type="button" id="btnCloseSyncModal" class="modal-close-btn" aria-label="닫기">&times;</button>
+      </div>
+      <form id="syncForm" class="modal-body" autocomplete="off">
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="modal-field-label">GitHub 아이디</span>
+            <input type="text" id="syncOwner" class="modal-input" placeholder="owner" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="form-field">
+            <span class="modal-field-label">저장소명</span>
+            <input type="text" id="syncRepo" class="modal-input" placeholder="repo" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="form-field">
+            <span class="modal-field-label">브랜치</span>
+            <input type="text" id="syncBranch" class="modal-input" placeholder="main" value="main" autocomplete="off" spellcheck="false" />
+          </label>
+          <label class="form-field">
+            <span class="modal-field-label">파일 경로</span>
+            <input type="text" id="syncPath" class="modal-input" placeholder="data.json" value="data.json" autocomplete="off" spellcheck="false" />
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span class="modal-field-label">PAT 토큰</span>
+          <input type="password" id="syncToken" class="modal-input" placeholder="ghp_..." autocomplete="new-password" spellcheck="false" />
+        </label>
+
+        <div class="sync-status-bar" id="syncStatusText">미연결</div>
+
+        <div class="modal-btn-row">
+          <button type="button" id="btnTestSync" class="modal-btn secondary">연결 테스트</button>
+          <button type="button" id="btnNowSync" class="modal-btn secondary">지금 동기화</button>
+          <button type="submit" id="btnSaveSync" class="modal-btn primary">저장</button>
+        </div>
+
+        <div class="modal-divider"></div>
+
+        <div class="backup-row">
+          <button type="button" id="btnExportJson" class="modal-btn outline">내보내기</button>
+          <button type="button" id="btnImportJson" class="modal-btn outline">가져오기</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

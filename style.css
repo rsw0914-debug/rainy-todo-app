@@ -1,0 +1,1572 @@
+/* ==========================================================================
+   Rainy To-Do-List — Pastel 6-Ring Binder & Mobile Grid Sheet
+   ========================================================================== */
+
+:root {
+  --font-gothic: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-dodum: "Gowun Dodum", "Noto Sans KR", sans-serif;
+  --font-gaegu: "Gaegu", "Noto Sans KR", cursive, sans-serif;
+  --font-jua: "Jua", "Noto Sans KR", sans-serif;
+  --font-serif: "Noto Serif KR", Georgia, serif;
+
+  --app-font: var(--font-gothic);
+
+  /* Theme: Peach (default) */
+  --desk-bg: #fbf4ee;
+  --desk-dot: #ead7cb;
+  --binder-bg: #dfb8a6;
+  --binder-border: #ca9f8c;
+  --binder-spine: #cfab99;
+  --sheet-bg: #fffdf9;
+  --grid-line: #f3ece5;
+  --card-bg: #ffffff;
+  --card-border: #ebe0d6;
+  --card-shadow: 0 2px 8px rgba(105, 72, 56, 0.06);
+
+  --text-main: #3a2b26;
+  --text-sub: #7b665d;
+  --text-muted: #a6968e;
+
+  --accent: #ba7a61;
+  --accent-hover: #a86850;
+  --accent-soft: #f5e5dd;
+  --accent-border: #d9b4a4;
+
+  --carry: #588b7d;
+  --carry-soft: #e2efea;
+  --carry-border: #a5cbc0;
+
+  --star-card-bg: #fef8dc;
+  --star-card-border: #ebd788;
+  --star-gold: #e5b73b;
+
+  --memo-bg: #fff8db;
+  --memo-border: #eee0ab;
+  --memo-divider: #dfd092;
+
+  --tape-bg: rgba(235, 206, 189, 0.58);
+  --sun-color: #c75f50;
+  --sat-color: #4f74ac;
+  --hole-color: #b78d7b;
+}
+
+html[data-theme="mint"] {
+  --desk-bg: #f1f8f5;
+  --desk-dot: #cbe2d9;
+  --binder-bg: #9fc9bc;
+  --binder-border: #85b1a3;
+  --binder-spine: #92bdb0;
+  --sheet-bg: #fcfefd;
+  --grid-line: #e8f2ee;
+  --card-border: #dce9e4;
+  --accent: #4f8a7b;
+  --accent-hover: #407668;
+  --accent-soft: #dff0ea;
+  --accent-border: #a9d2c4;
+  --carry: #ba7a61;
+  --carry-soft: #f5e5dd;
+  --carry-border: #d9b4a4;
+  --tape-bg: rgba(183, 221, 209, 0.62);
+  --hole-color: #7ea89b;
+}
+
+html[data-theme="lavender"] {
+  --desk-bg: #f6f3fa;
+  --desk-dot: #ddd2ec;
+  --binder-bg: #bfb2d8;
+  --binder-border: #a596c2;
+  --binder-spine: #b2a4cd;
+  --sheet-bg: #fdfcff;
+  --grid-line: #efeaf7;
+  --card-border: #e5def1;
+  --accent: #77649f;
+  --accent-hover: #64518c;
+  --accent-soft: #ece7f5;
+  --accent-border: #c4b7dc;
+  --carry: #588b7d;
+  --carry-soft: #e2efea;
+  --carry-border: #a5cbc0;
+  --tape-bg: rgba(209, 198, 232, 0.62);
+  --hole-color: #9687b5;
+}
+
+html[data-theme="butter"] {
+  --desk-bg: #fcf9ee;
+  --desk-dot: #eae0bc;
+  --binder-bg: #e4cf92;
+  --binder-border: #cbb473;
+  --binder-spine: #d8c283;
+  --sheet-bg: #fffefb;
+  --grid-line: #f4efe0;
+  --card-border: #ece3c8;
+  --accent: #a68635;
+  --accent-hover: #907228;
+  --accent-soft: #f7f0d6;
+  --accent-border: #decb8f;
+  --carry: #588b7d;
+  --carry-soft: #e2efea;
+  --carry-border: #a5cbc0;
+  --tape-bg: rgba(235, 217, 155, 0.58);
+  --hole-color: #b7a05e;
+}
+
+html[data-font="gothic"] { --app-font: var(--font-gothic); }
+html[data-font="dodum"] { --app-font: var(--font-dodum); }
+html[data-font="gaegu"] { --app-font: var(--font-gaegu); }
+html[data-font="jua"] { --app-font: var(--font-jua); }
+html[data-font="serif"] { --app-font: var(--font-serif); }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--app-font);
+  color: var(--text-main);
+  background-color: var(--desk-bg);
+  background-image: radial-gradient(var(--desk-dot) 1.3px, transparent 1.3px);
+  background-size: 16px 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--app-font);
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==========================================================================
+   Shell & Top Toolbar
+   ========================================================================== */
+
+.desk-shell {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: calc(10px + env(safe-area-inset-top)) 10px calc(24px + env(safe-area-inset-bottom));
+}
+
+.top-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 4px 10px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-style-controls {
+  display: none;
+}
+
+.icon-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 14px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  color: var(--text-main);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.icon-action-btn:active {
+  transform: scale(0.96);
+}
+
+.sync-status-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.sync-status-dot.is-ok {
+  background: #5ca782;
+}
+
+.sync-status-dot.is-syncing {
+  background: #e5b73b;
+}
+
+.sync-status-dot.is-error {
+  background: #d16859;
+}
+
+/* ==========================================================================
+   Main Sheet / Binder — Mobile First (<768px)
+   ========================================================================== */
+
+.binder-cover {
+  background: var(--binder-bg);
+  border: 2px solid var(--binder-border);
+  border-radius: 20px;
+  padding: 6px;
+  box-shadow: 0 10px 26px rgba(84, 56, 44, 0.11);
+}
+
+.binder-spread {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  background-color: var(--sheet-bg);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 15px;
+  padding: 16px 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.binder-left,
+.binder-right {
+  display: contents;
+}
+
+.binder-spine {
+  display: none;
+}
+
+.tape {
+  position: absolute;
+  width: 66px;
+  height: 18px;
+  background: var(--tape-bg);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tape-left {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+
+.tape-right {
+  display: none;
+}
+
+/* Mobile Order:
+   1. Date Header
+   2. Calendar (Weekly default)
+   3. Attached Stickers
+   4. To-Do Composer
+   5. To-Do Lists
+   6. Collapsible Sticker Panel
+   7. Memo Card
+*/
+.date-header { order: 1; }
+.calendar-card { order: 2; }
+.attached-stickers { order: 3; }
+.todo-composer { order: 4; }
+.todo-lists { order: 5; }
+.sticker-accordion { order: 6; }
+.memo-card { order: 7; }
+
+/* ==========================================================================
+   Date Header & Nav Buttons
+   ========================================================================== */
+
+.date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.date-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.date-heading-main {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.date-heading-weekday {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.date-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.nav-square-btn,
+.nav-today-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 11px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-today-btn {
+  padding: 0 12px;
+}
+
+.nav-today-btn.is-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.nav-square-btn:active,
+.nav-today-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   Calendar Card
+   ========================================================================== */
+
+.calendar-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px 6px 10px;
+  box-shadow: var(--card-shadow);
+}
+
+.cal-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px 8px;
+}
+
+.cal-month-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cal-month-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cal-inline-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  color: var(--text-sub);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cal-nav-row {
+  display: none;
+}
+
+.segmented-control {
+  display: inline-flex;
+  align-items: center;
+  background: #f4eeea;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: all 0.15s ease;
+}
+
+.cal-mode-switch .seg-btn.is-active {
+  background: var(--card-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+
+.wd-sun { color: var(--sun-color); }
+.wd-sat { color: var(--sat-color); }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 0;
+}
+
+.cal-cell-empty {
+  min-height: 44px;
+}
+
+.cal-day-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 0;
+  border-radius: 10px;
+  gap: 2px;
+  transition: background-color 0.15s ease;
+}
+
+.cal-day-num {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cal-day-btn.is-sun .cal-day-num { color: var(--sun-color); }
+.cal-day-btn.is-sat .cal-day-num { color: var(--sat-color); }
+
+.cal-day-btn.is-today:not(.is-selected) {
+  background: var(--accent-soft);
+}
+
+.cal-day-btn.is-selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cal-day-btn.is-selected .cal-day-num {
+  color: #fff;
+  font-weight: 700;
+}
+
+.cal-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 7px;
+}
+
+.cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.cal-dot.dot-pending {
+  background: var(--accent);
+}
+
+.cal-dot.dot-memo {
+  background: #e2b43b;
+}
+
+.cal-check-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 9px;
+  height: 9px;
+  color: var(--carry);
+}
+
+.cal-day-btn.is-selected .cal-dot.dot-pending,
+.cal-day-btn.is-selected .cal-dot.dot-memo,
+.cal-day-btn.is-selected .cal-check-dot {
+  color: #fff;
+  background: transparent;
+}
+
+.cal-day-btn.is-selected .cal-dot.dot-pending,
+.cal-day-btn.is-selected .cal-dot.dot-memo {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* ==========================================================================
+   Attached Stickers Bar
+   ========================================================================== */
+
+.attached-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.attached-sticker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.attached-sticker-btn:hover {
+  transform: scale(1.05);
+}
+
+.attached-sticker-btn:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================================================
+   To-Do Composer
+   ========================================================================== */
+
+.todo-composer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--card-shadow);
+}
+
+.composer-controls-left {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.todo-type-switch .seg-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.todo-type-switch .seg-btn.is-active[data-todo-type="today"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.todo-type-switch .seg-btn.is-active[data-todo-type="carryover"] {
+  background: var(--carry);
+  color: #fff;
+}
+
+.icon-picker-wrap {
+  position: relative;
+}
+
+.todo-icon-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: #faf6f2;
+  border: 1px solid var(--card-border);
+}
+
+.composer-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: #faf7f4;
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.todo-input:focus {
+  background: #fff;
+  border-color: var(--accent-border);
+}
+
+.todo-input::placeholder {
+  color: var(--text-muted);
+}
+
+.add-todo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.add-todo-btn:hover {
+  background: var(--accent-hover);
+}
+
+.add-todo-btn:active {
+  transform: scale(0.95);
+}
+
+/* Icon Popover */
+.icon-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(304px, calc(100vw - 44px));
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 12px 28px rgba(70, 46, 34, 0.15);
+  z-index: 40;
+}
+
+.icon-popover-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.icon-clear-btn {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f5f0ec;
+  color: var(--text-sub);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   To-Do Sections & Cards
+   ========================================================================== */
+
+.todo-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.todo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 2px;
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pill-today {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill-carryover {
+  background: var(--carry-soft);
+  color: var(--carry);
+}
+
+.section-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-card {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 4px 4px;
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.todo-card.is-starred {
+  background: var(--star-card-bg);
+  border-color: var(--star-card-border);
+}
+
+.todo-card.is-completed {
+  opacity: 0.65;
+}
+
+.todo-check-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.todo-check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--accent-border);
+  background: #fff;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.todo-card.is-carryover .todo-check-box {
+  border-color: var(--carry-border);
+}
+
+.todo-card.is-completed .todo-check-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.todo-card.is-carryover.is-completed .todo-check-box {
+  background: var(--carry);
+  border-color: var(--carry);
+}
+
+.todo-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 6px 2px;
+}
+
+.todo-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: var(--text-main);
+}
+
+.todo-card.is-completed .todo-title {
+  text-decoration: line-through;
+  color: var(--text-sub);
+}
+
+.elapsed-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--carry-soft);
+  color: var(--carry);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.todo-star-btn,
+.todo-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  transition: transform 0.12s ease;
+}
+
+.todo-star-btn {
+  color: #c8beb8;
+  font-size: 20px;
+}
+
+.todo-star-btn.is-active {
+  color: var(--star-gold);
+}
+
+.todo-delete-btn {
+  color: #a69a94;
+  font-size: 20px;
+}
+
+.todo-star-btn:active,
+.todo-delete-btn:active {
+  transform: scale(0.92);
+}
+
+/* ==========================================================================
+   Collapsible Sticker Panel
+   ========================================================================== */
+
+.sticker-accordion {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.sticker-toggle-btn {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sticker-toggle-caret {
+  font-size: 12px;
+  color: var(--text-sub);
+  transition: transform 0.18s ease;
+}
+
+.sticker-toggle-btn[aria-expanded="true"] .sticker-toggle-caret {
+  transform: rotate(180deg);
+}
+
+.sticker-drawer {
+  border-top: 1px solid var(--card-border);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sticker-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sticker-cat-tab {
+  min-height: 36px;
+  padding: 0 9px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: #f5f0ec;
+}
+
+.sticker-cat-tab.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.sticker-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.sticker-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 4px 2px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: #fbf9f7;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.sticker-pick-btn.is-attached,
+.sticker-pick-btn.is-selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.sticker-pick-name {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-sub);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Post-it Memo Card
+   ========================================================================== */
+
+.memo-card {
+  position: relative;
+  background: var(--memo-bg);
+  border: 1px solid var(--memo-border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(145, 118, 52, 0.08);
+}
+
+.memo-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.memo-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.memo-date {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.memo-divider {
+  border-top: 1.5px dashed var(--memo-divider);
+  margin: 10px 0;
+}
+
+.memo-textarea {
+  width: 100%;
+  min-height: 92px;
+  resize: vertical;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.memo-textarea::placeholder {
+  color: #9e9168;
+}
+
+/* ==========================================================================
+   Modals (Mobile Style & Sync)
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(45, 32, 26, 0.34);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--sheet-bg);
+  border: 1.5px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(45, 30, 24, 0.18);
+  padding: 18px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 24px;
+  color: var(--text-sub);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.modal-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-pill,
+.font-choice-pill {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid transparent;
+}
+
+.theme-pill[data-theme-choice="peach"] { background: #f8e4d8; color: #5d3f34; }
+.theme-pill[data-theme-choice="mint"] { background: #dff1ea; color: #2f574b; }
+.theme-pill[data-theme-choice="lavender"] { background: #eae3f6; color: #473a66; }
+.theme-pill[data-theme-choice="butter"] { background: #f7efc8; color: #5e4c20; }
+
+.theme-pill.is-active {
+  border-color: var(--text-main);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.font-choice-pill {
+  background: #f5f0ec;
+  color: var(--text-main);
+}
+
+.font-choice-pill.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.modal-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.modal-input:focus {
+  border-color: var(--accent);
+}
+
+.sync-status-bar {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #f5f0ec;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.sync-status-bar.is-ok {
+  background: var(--carry-soft);
+  color: var(--carry);
+}
+
+.sync-status-bar.is-error {
+  background: #fae8e5;
+  color: #b44f41;
+}
+
+.modal-btn-row,
+.backup-row {
+  display: flex;
+  gap: 8px;
+}
+
+.modal-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+
+.modal-btn:active {
+  transform: scale(0.97);
+}
+
+.modal-btn.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.modal-btn.secondary {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.modal-btn.outline {
+  background: #fff;
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+}
+
+.modal-divider {
+  border-top: 1px dashed var(--card-border);
+  margin: 2px 0;
+}
+
+/* ==========================================================================
+   PC / Tablet Layout (>= 768px) — Two-Page 6-Ring Binder
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .desk-shell {
+    padding: 16px 22px 28px;
+  }
+
+  .top-toolbar {
+    padding: 4px 2px 14px;
+  }
+
+  .app-title {
+    font-size: 24px;
+  }
+
+  .mobile-only-btn {
+    display: none;
+  }
+
+  .desktop-style-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .font-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  .font-pill-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+
+  .font-select {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    font-weight: 700;
+    outline: none;
+    cursor: pointer;
+    padding-right: 4px;
+  }
+
+  .theme-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+  }
+
+  .theme-group .theme-pill {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .binder-cover {
+    border-radius: 26px;
+    padding: 16px;
+    position: relative;
+  }
+
+  .binder-cover::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  .binder-spread {
+    display: grid;
+    grid-template-columns: 35fr 26px 65fr;
+    gap: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    min-height: 700px;
+  }
+
+  .binder-left,
+  .binder-right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    background-color: var(--sheet-bg);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border-radius: 16px;
+    padding: 24px 24px 26px;
+    box-shadow: 0 3px 14px rgba(80, 52, 38, 0.08);
+  }
+
+  .binder-left {
+    padding-right: 26px;
+  }
+
+  .binder-right {
+    padding-left: 28px;
+  }
+
+  /* Restore natural order inside each binder page on PC */
+  .date-header,
+  .calendar-card,
+  .attached-stickers,
+  .todo-composer,
+  .todo-lists,
+  .sticker-accordion,
+  .memo-card {
+    order: initial;
+  }
+
+  /* 6-Ring Binder Spine */
+  .binder-spine {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 46px 0;
+    background: linear-gradient(
+      to right,
+      rgba(95, 65, 50, 0.14),
+      transparent 35%,
+      transparent 65%,
+      rgba(95, 65, 50, 0.14)
+    );
+    z-index: 3;
+  }
+
+  .ring-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .binder-ring {
+    position: relative;
+    width: 48px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .binder-ring .hole {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--hole-color);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
+  }
+
+  .binder-ring .metal {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    height: 7px;
+    border-radius: 999px;
+    background: linear-gradient(to bottom, #ffffff, #d9dadb 45%, #a7a9ac 80%, #d2d4d6);
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
+  }
+
+  .tape-left {
+    top: 10px;
+    left: 42px;
+    transform: rotate(-2deg);
+  }
+
+  .tape-right {
+    display: block;
+    top: -6px;
+    right: 36px;
+    transform: rotate(1.5deg);
+  }
+
+  /* Desktop Calendar Card uses full nav row */
+  .calendar-card {
+    padding: 14px 12px 12px;
+  }
+
+  .mobile-cal-nav {
+    display: none;
+  }
+
+  .cal-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .cal-nav-row .nav-square-btn,
+  .cal-nav-row .nav-today-btn {
+    min-height: 32px;
+    min-width: 32px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .cal-day-btn {
+    min-width: 0;
+    min-height: 38px;
+  }
+
+  .cal-cell-empty {
+    min-height: 38px;
+  }
+
+  /* Desktop Date Header & Composer */
+  .date-heading-main {
+    font-size: 28px;
+  }
+
+  .date-heading-weekday {
+    font-size: 16px;
+  }
+
+  .todo-composer {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+  }
+
+  .composer-controls-left {
+    justify-content: flex-start;
+  }
+
+  .composer-input-row {
+    flex: 1;
+  }
+
+  .icon-popover {
+    left: 0;
+    right: auto;
+  }
+
+  .todo-input {
+    background: transparent;
+    min-height: 40px;
+  }
+
+  .todo-input:focus {
+    background: #fcfaf8;
+  }
+
+  .todo-title {
+    font-size: 20px;
+  }
+
+  .memo-date {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 420px) {
+  .desk-shell {
+    padding: calc(8px + env(safe-area-inset-top)) 6px calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .binder-cover {
+    padding: 5px;
+  }
+
+  .binder-spread {
+    padding: 14px 8px 16px;
+  }
+
+  .calendar-card {
+    padding: 10px 4px 8px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
