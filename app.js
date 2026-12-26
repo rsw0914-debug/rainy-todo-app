@@ -22,55 +22,172 @@
   const WEEKDAYS_FULL = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 
   /* ========================================================================
-     2. 24 Custom Pastel SVG Icons (4 Categories x 6, Zero Animals)
+     2. 56 Custom Pastel SVG Icons (5 Categories, Backward-Compatible IDs)
      ======================================================================== */
   const STICKER_CATEGORIES = [
-    { id: 'space', label: '가구·공간' },
+    { id: 'furniture', label: '가구' },
+    { id: 'space', label: '공간' },
     { id: 'appliance', label: '가전' },
     { id: 'kitchen', label: '주방' },
     { id: 'stationery', label: '문구' },
   ];
 
   const STICKERS = [
-    // 가구·공간 (6)
+    // 가구 (기존 5 + 신규 10 = 15)
     {
       id: 'sofa',
-      category: 'space',
+      category: 'furniture',
       name: '소파',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15v-3a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3" fill="#F4DFD5"/><rect x="5" y="15" width="22" height="7" rx="2.5" fill="#E9C3B4"/><path d="M5 17a2 2 0 0 1 2-2h1v7H6.5A1.5 1.5 0 0 1 5 20.5V17ZM27 17a2 2 0 0 0-2-2h-1v7h1.5a1.5 1.5 0 0 0 1.5-1.5V17Z" fill="#DFB09E"/><path d="M8 22v3M24 22v3"/></svg>`,
     },
     {
       id: 'desk',
-      category: 'space',
+      category: 'furniture',
       name: '책상',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="24" height="3.5" rx="1.2" fill="#E6C9B0"/><rect x="17" y="14.5" width="9" height="5.5" rx="1" fill="#F4E5D6"/><path d="M20.5 17.2h2M7 14.5V25M25 20v5"/></svg>`,
     },
     {
       id: 'bed',
-      category: 'space',
+      category: 'furniture',
       name: '침대',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11v13M27 15v9" /><rect x="8" y="12.5" width="6.5" height="3.5" rx="1.4" fill="#FFF7DF"/><path d="M5 16h19a3 3 0 0 1 3 3v2H5v-5Z" fill="#D9EAE4"/><path d="M5 21h22v2H5z" fill="#E8CFB9"/></svg>`,
     },
     {
       id: 'lamp',
-      category: 'space',
+      category: 'furniture',
       name: '스탠드',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 7h11l2.5 8H8l2.5-8Z" fill="#FCE8B2"/><path d="M16 15v10M11.5 25h9"/><path d="M13 18.5v2" stroke="#D89A68"/></svg>`,
     },
     {
       id: 'plant',
-      category: 'space',
+      category: 'furniture',
       name: '화분',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17V9.5" /><path d="M16 13c-3.5 0-5.5-2.2-5.5-5 3 0 5.5 2 5.5 5Z" fill="#CBE3D3"/><path d="M16 12c3.5 0 5.5-2.2 5.5-5-3 0-5.5 2-5.5 5Z" fill="#B5D7C2"/><path d="M10 17h12l-1.6 8.5a1.5 1.5 0 0 1-1.5 1.2h-5.8a1.5 1.5 0 0 1-1.5-1.2L10 17Z" fill="#E6B8A2"/><path d="M9 17h14" stroke-width="2"/></svg>`,
     },
+    {
+      id: 'hanger',
+      category: 'furniture',
+      name: '행거',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8.5h20"/><path d="M8.5 8.5L6.5 26M23.5 8.5l2 17.5M7 22.5h18"/><path d="M16 8.5v2l-4 2.5h8l-4-2.5"/><path d="M11.5 13h9l1.5 5.5h-2.5v3h-7v-3H10L11.5 13Z" fill="#F4DFD5"/></svg>`,
+    },
+    {
+      id: 'nightstand',
+      category: 'furniture',
+      name: '협탁',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="18" height="14" rx="2" fill="#EED9C4"/><path d="M7 16h18"/><path d="M14.5 12.5h3M14.5 19.5h3"/><path d="M9.5 23v3.5M22.5 23v3.5"/></svg>`,
+    },
+    {
+      id: 'coffee_table',
+      category: 'furniture',
+      name: '거실 탁자',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="13" width="23" height="4" rx="1.8" fill="#E8C9B0"/><path d="M8.5 17l-1.8 8M23.5 17l1.8 8M9.5 21.5h13"/></svg>`,
+    },
+    {
+      id: 'carpet',
+      category: 'furniture',
+      name: '카페트',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="20" height="14" rx="2" fill="#F5E4DA"/><rect x="9.5" y="12" width="13" height="8" rx="1" fill="#E8C3B0" stroke="#C59882"/><path d="M4.5 11.5H6M4.5 16H6M4.5 20.5H6M26 11.5h1.5M26 16h1.5M26 20.5h1.5"/></svg>`,
+    },
+    {
+      id: 'armchair',
+      category: 'furniture',
+      name: '1인용소파',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14v-3.5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3V14" fill="#F4DFD5"/><rect x="7.5" y="15.5" width="17" height="6.5" rx="2" fill="#E9C3B4"/><path d="M6.5 15.5a2 2 0 0 1 2-2h1.5v8.5H7.5a1.5 1.5 0 0 1-1.5-1.5v-5ZM25.5 15.5a2 2 0 0 0-2-2H22v8.5h2.5a1.5 1.5 0 0 0 1.5-1.5v-5Z" fill="#DFB09E"/><path d="M10 22v3M22 22v3"/></svg>`,
+    },
+    {
+      id: 'tv_stand',
+      category: 'furniture',
+      name: '거실장',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="24" height="9.5" rx="2" fill="#EDE0D3"/><path d="M11.5 13v9.5M20.5 13v9.5M11.5 17.8h9"/><circle cx="8.5" cy="17.8" r="0.8" fill="#4D3B34" stroke="none"/><circle cx="23.5" cy="17.8" r="0.8" fill="#4D3B34" stroke="none"/><path d="M7 22.5v3M25 22.5v3"/></svg>`,
+    },
+    {
+      id: 'chest_drawers',
+      category: 'furniture',
+      name: '서랍장',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="19" height="18.5" rx="2" fill="#F2E2D4"/><path d="M6.5 12.5h19M6.5 18.8h19"/><path d="M14.5 9.5h3M14.5 15.6h3M14.5 21.8h3"/><path d="M9 25v2M23 25v2"/></svg>`,
+    },
+    {
+      id: 'tv',
+      category: 'furniture',
+      name: 'TV',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="23" height="14.5" rx="2" fill="#DCECF4"/><path d="M9 12l3-2M12.5 14l4.5-3" stroke="#FFFFFF"/><path d="M12.5 22l-2 3.5M19.5 22l2 3.5M10 25.5h12"/></svg>`,
+    },
+    {
+      id: 'desktop_pc',
+      category: 'furniture',
+      name: '데스크탑',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="15" height="11.5" rx="1.8" fill="#DCECF4"/><path d="M12 19.5v4M9 23.5h6"/><rect x="21.5" y="7" width="6.5" height="17" rx="1.5" fill="#EAE4DF"/><path d="M23.5 10.5h2.5"/><circle cx="24.8" cy="20.5" r="0.9" fill="#BA7A61" stroke="none"/></svg>`,
+    },
+    {
+      id: 'monitor',
+      category: 'furniture',
+      name: '모니터',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="22" height="14" rx="2" fill="#E1EFF6"/><path d="M5 18.2h22" fill="#F2ECE7"/><path d="M16 21v4M11 25h10"/><path d="M8.5 11.5l3-2" stroke="#FFFFFF"/></svg>`,
+    },
+
+    // 공간 (기존 1 + 신규 9 = 10)
     {
       id: 'window',
       category: 'space',
       name: '창문',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="20" height="19" rx="2" fill="#DCEEF7"/><path d="M16 6v19M6 15.5h20"/><path d="M4.5 25h23" stroke-width="2"/><path d="M9.5 10l2.5-2M19 19l2.5-2" stroke="#FFFFFF"/></svg>`,
     },
+    {
+      id: 'bathroom',
+      category: 'space',
+      name: '욕실',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 15.5v-5a2.5 2.5 0 0 1 5 0v1"/><path d="M4.5 15.5h23v3.5a5 5 0 0 1-5 5h-13a5 5 0 0 1-5-5v-3.5Z" fill="#DCEFF6"/><path d="M9.5 24l-1 2.5M22.5 24l1 2.5"/><circle cx="15" cy="12" r="1.2" fill="#FFFFFF" stroke="#7AAEC4"/><circle cx="18.5" cy="10" r="1" fill="#FFFFFF" stroke="#7AAEC4"/></svg>`,
+    },
+    {
+      id: 'living_room',
+      category: 'space',
+      name: '거실',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="6" width="22" height="19" rx="2.5" fill="#FFF7EB"/><rect x="11" y="9" width="10" height="5.5" rx="1" fill="#DCEEF7"/><path d="M8.5 21.5v-3a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3" fill="#F2D7C9"/><path d="M7.5 21.5h17v2h-17z" fill="#E8BFA9"/></svg>`,
+    },
+    {
+      id: 'veranda',
+      category: 'space',
+      name: '베란다',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="6" width="21" height="19" rx="2" fill="#DDF0F8"/><path d="M16 6v12.5"/><path d="M5.5 18.5h21v6.5h-21z" fill="#F4ECE4"/><path d="M9.5 18.5v6.5M14 18.5v6.5M18 18.5v6.5M22.5 18.5v6.5"/><circle cx="21" cy="10.5" r="2" fill="#FCE29C" stroke="#D9A84E"/></svg>`,
+    },
+    {
+      id: 'kitchen_room',
+      category: 'space',
+      name: '주방',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5.5" width="20" height="6.5" rx="1.3" fill="#EFE4DC"/><path d="M16 5.5v6.5"/><rect x="5.5" y="16.5" width="21" height="9.5" rx="1.5" fill="#F5DFD5"/><path d="M13 16.5v9.5M19 16.5v9.5"/><path d="M9.5 16.5v-2.2a1.4 1.4 0 0 1 2.8 0"/></svg>`,
+    },
+    {
+      id: 'utility_room',
+      category: 'space',
+      name: '다용도실',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5.5" width="20" height="21" rx="2" fill="#F5F3EF"/><path d="M6 13.5h20M6 20h20"/><rect x="9.5" y="8.5" width="5.5" height="5" rx="1" fill="#CBE3D3"/><rect x="17" y="9" width="5" height="4.5" rx="1" fill="#F4DFD5"/><rect x="10" y="15.5" width="12" height="4.5" rx="1" fill="#DCECF4"/></svg>`,
+    },
+    {
+      id: 'room_1',
+      category: 'space',
+      name: '룸1',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4.5" width="18" height="23" rx="2.5" fill="#F4DFD5"/><path d="M13.5 12.8l2.5-1.8v10.2M13 21.2h5.6" stroke-width="2.1"/><circle cx="22.2" cy="16" r="0.9" fill="#4D3B34" stroke="none"/></svg>`,
+    },
+    {
+      id: 'room_2',
+      category: 'space',
+      name: '룸2',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4.5" width="18" height="23" rx="2.5" fill="#DFF0EA"/><path d="M12.4 13.5c0-1.6 1.3-2.6 3-2.6s2.9 1 2.9 2.5c0 1.2-.8 2.1-2.1 3.3l-3.8 4.4h6.1" stroke-width="2"/><circle cx="22.2" cy="16" r="0.9" fill="#4D3B34" stroke="none"/></svg>`,
+    },
+    {
+      id: 'room_3',
+      category: 'space',
+      name: '룸3',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4.5" width="18" height="23" rx="2.5" fill="#EAE3F6"/><path d="M12.6 12.2c.6-.8 1.5-1.3 2.7-1.3 1.7 0 2.9 1 2.9 2.4 0 1.2-.8 2.1-2 2.4 1.4.3 2.3 1.3 2.3 2.7 0 1.6-1.3 2.8-3.2 2.8-1.2 0-2.2-.5-2.8-1.3" stroke-width="2"/><circle cx="22.2" cy="16" r="0.9" fill="#4D3B34" stroke="none"/></svg>`,
+    },
+    {
+      id: 'room_4',
+      category: 'space',
+      name: '룸4',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4.5" width="18" height="23" rx="2.5" fill="#FCF2CE"/><path d="M17.2 21.2V11l-4.8 6.8h6.7" stroke-width="2"/><circle cx="22.2" cy="16" r="0.9" fill="#4D3B34" stroke="none"/></svg>`,
+    },
 
-    // 가전 (6)
+    // 가전 (기존 6 + 신규 10 = 16)
     {
       id: 'washer',
       category: 'appliance',
@@ -107,8 +224,68 @@
       name: '청소기',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6l-5 17" stroke-width="2"/><rect x="14.2" y="8.5" width="4.5" height="7" rx="1.6" transform="rotate(16 16.5 12)" fill="#D8CBE9"/><path d="M7.5 23.5h9.5l1 2.5H6.5l1-2.5Z" fill="#DFC3B4"/><path d="M17.5 6h3"/></svg>`,
     },
+    {
+      id: 'iron',
+      category: 'appliance',
+      name: '다리미',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 15.5l2-5.5h8.5l2 5.5" /><path d="M5.5 21.5c.8-4 4-6 8.5-6h11.5v6h-20Z" fill="#D5E9F2"/><path d="M5 23.5h21" stroke-width="2"/><path d="M9 10.5c0-1 .8-1.4.8-2.3M13 8c0-1 .8-1.4.8-2.3" stroke="#8EB8C9"/></svg>`,
+    },
+    {
+      id: 'ironing_board',
+      category: 'appliance',
+      name: '다리미대',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13c0-1.4 1.2-2.5 3-2.5h15c2.8 0 5 1.1 5 2.5s-2.2 2.5-5 2.5h-15c-1.8 0-3-1.1-3-2.5Z" fill="#F4DFD5"/><path d="M10.5 15.5L21 26M21.5 15.5L11 26"/><path d="M7.5 26h17" stroke-dasharray="2 2" stroke="#C59C89"/></svg>`,
+    },
+    {
+      id: 'air_purifier',
+      category: 'appliance',
+      name: '공기청정기',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="7.5" width="15" height="19.5" rx="3" fill="#EDF4F1"/><circle cx="16" cy="18.5" r="4" fill="#CBE3D3"/><circle cx="16" cy="18.5" r="1.2" fill="#4D3B34" stroke="none"/><path d="M12.5 11.5h7"/><path d="M12 5.2c1.2-.8 2.4.8 4 0s2.8-.8 4 0" stroke="#7AAEC4"/></svg>`,
+    },
+    {
+      id: 'induction',
+      category: 'appliance',
+      name: '인덕션',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8" width="23" height="16" rx="2.5" fill="#E7ECEF"/><circle cx="11.5" cy="15" r="3.6" fill="#FFFDF8"/><circle cx="20.5" cy="15" r="3.6" fill="#FFFDF8"/><circle cx="11.5" cy="15" r="1.4" fill="#E9A896" stroke="none"/><circle cx="20.5" cy="15" r="1.4" fill="#E9A896" stroke="none"/><path d="M9 21h14" stroke="#7B665D"/></svg>`,
+    },
+    {
+      id: 'washer_dryer',
+      category: 'appliance',
+      name: '세탁건조기',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.5" y="4.5" width="17" height="23" rx="2" fill="#F4F6F7"/><path d="M7.5 16h17"/><circle cx="16" cy="10.5" r="3.4" fill="#FCE8B2"/><circle cx="16" cy="21.8" r="3.4" fill="#D5E9F2"/></svg>`,
+    },
+    {
+      id: 'electric_kettle',
+      category: 'appliance',
+      name: '커피포트',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 9h10l1.5 14H9L10.5 9Z" fill="#F5EAE2"/><path d="M10 9l-3.5 3.5L9 14"/><path d="M20.5 11.5h2.5a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.3"/><rect x="7.5" y="23" width="16" height="3" rx="1" fill="#D8C2B3"/><path d="M15.5 13v5" stroke="#8EB8C9"/></svg>`,
+    },
+    {
+      id: 'rice_cooker',
+      category: 'appliance',
+      name: '전기밥솥',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 14a9 9 0 0 1 18 0" fill="#F4DFD5"/><rect x="6.5" y="14" width="19" height="10.5" rx="3.5" fill="#FFFDF8"/><path d="M6.5 17h19"/><rect x="12.5" y="19" width="7" height="3" rx="1" fill="#D5E7E1"/><path d="M14.5 6.5h3"/></svg>`,
+    },
+    {
+      id: 'microwave',
+      category: 'appliance',
+      name: '전자레인지',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="8.5" width="23" height="15" rx="2" fill="#F4F1EE"/><rect x="7" y="11" width="13.5" height="10" rx="1.2" fill="#DCECF4"/><circle cx="24" cy="13.5" r="1.2" fill="#E6B8A2"/><circle cx="24" cy="18.5" r="1.2" fill="#CBE3D3"/><path d="M8.5 23.5v1.8M23.5 23.5v1.8"/></svg>`,
+    },
+    {
+      id: 'refrigerator',
+      category: 'appliance',
+      name: '냉장고',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4.5" width="16" height="23" rx="2.5" fill="#EAF4F8"/><path d="M8 15.5h16"/><path d="M20.5 9.5v3.5M20.5 18.5v3.5"/></svg>`,
+    },
+    {
+      id: 'smartphone',
+      category: 'appliance',
+      name: '휴대폰',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="4.5" width="13" height="23" rx="2.8" fill="#EAE3F6"/><rect x="11.5" y="7.5" width="9" height="15.5" rx="1" fill="#FFFDF8"/><path d="M14.5 6h3"/><circle cx="16" cy="25.2" r="0.9" fill="#4D3B34" stroke="none"/></svg>`,
+    },
 
-    // 주방 (6)
+    // 주방 (기존 6 + 신규 3 = 9)
     {
       id: 'frying_pan',
       category: 'kitchen',
@@ -145,8 +322,26 @@
       name: '식기',
       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16.5" r="7.2" fill="#FFFDF8"/><circle cx="16" cy="16.5" r="4.1" fill="#F5EAE2" stroke="#D2B6A6"/><path d="M5.5 8.5v5.5a1.5 1.5 0 0 0 3 0V8.5M7 8.5V24M25.5 8.5v15.5M25.5 8.5c1.8 0 2.2 2.5 2.2 4.5s-.4 2.5-2.2 2.5"/></svg>`,
     },
+    {
+      id: 'dish_rack',
+      category: 'kitchen',
+      name: '식기건조대',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="13.5" r="4" fill="#FFF8EE"/><circle cx="15" cy="13.5" r="4" fill="#E3F1EC"/><rect x="19.5" y="11" width="5" height="6" rx="1.2" fill="#F4DFD5"/><rect x="5" y="17" width="22" height="5" rx="1.5" fill="#DCECF4"/><path d="M5 23.5h22" stroke-width="2"/></svg>`,
+    },
+    {
+      id: 'three_tier_tray',
+      category: 'kitchen',
+      name: '삼단트레이',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7.5V25M14.5 6.5a1.5 1.5 0 1 1 3 0"/><path d="M11 11.5h10M8.5 17.5h15M6 23.5h20" stroke-width="2.1"/><ellipse cx="16" cy="11.5" rx="5.5" ry="1.4" fill="#FCE8B2"/><ellipse cx="16" cy="17.5" rx="8" ry="1.5" fill="#F4DFD5"/><ellipse cx="16" cy="23.5" rx="10" ry="1.6" fill="#DFF0EA"/></svg>`,
+    },
+    {
+      id: 'dining_set',
+      category: 'kitchen',
+      name: '식탁&의자',
+      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="#4D3B34" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="10.5" y="14" width="11" height="2.8" rx="1" fill="#E6C9B0"/><path d="M16 16.8V24M12.5 24h7"/><path d="M5.5 11.5v12.5M5.5 18h3.8v6" /><path d="M26.5 11.5v12.5M26.5 18h-3.8v6"/><rect x="5.5" y="16.5" width="3.8" height="1.8" fill="#F4DFD5"/><rect x="22.7" y="16.5" width="3.8" height="1.8" fill="#F4DFD5"/></svg>`,
+    },
 
-    // 문구 (6)
+    // 문구 (기존 6 유지)
     {
       id: 'fountain_pen',
       category: 'stationery',
@@ -309,9 +504,9 @@
     ),
     composerType: 'today',
     composerIcon: '',
-    composerIconCat: 'space',
+    composerIconCat: 'furniture',
     stickerDrawerOpen: false,
-    stickerDrawerCat: 'space',
+    stickerDrawerCat: 'furniture',
   };
 
   function getActiveCalMode() {
@@ -686,8 +881,8 @@
       btn.innerHTML = `${item.svg}<span class="sticker-pick-name">${item.name}</span>`;
       const svg = btn.querySelector('svg');
       if (svg) {
-        svg.setAttribute('width', '24');
-        svg.setAttribute('height', '24');
+        svg.setAttribute('width', '26');
+        svg.setAttribute('height', '26');
       }
       gridFrag.appendChild(btn);
     }
@@ -740,8 +935,8 @@
       btn.innerHTML = `${item.svg}<span class="sticker-pick-name">${item.name}</span>`;
       const svg = btn.querySelector('svg');
       if (svg) {
-        svg.setAttribute('width', '22');
-        svg.setAttribute('height', '22');
+        svg.setAttribute('width', '24');
+        svg.setAttribute('height', '24');
       }
       gridFrag.appendChild(btn);
     }
@@ -1612,7 +1807,12 @@
       }
     });
 
+    el.todoIconPopover.addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
     el.todoIconCatTabs.addEventListener('click', (e) => {
+      e.stopPropagation();
       const tab = e.target.closest('.sticker-cat-tab');
       if (!tab || !tab.dataset.catId) return;
       state.composerIconCat = tab.dataset.catId;

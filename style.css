@@ -701,25 +701,34 @@ button {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: min(304px, calc(100vw - 44px));
+  width: min(332px, calc(100vw - 44px));
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 16px;
   padding: 10px;
   box-shadow: 0 12px 28px rgba(70, 46, 34, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   z-index: 40;
 }
 
-.icon-popover-top {
+.icon-popover-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.icon-popover-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-sub);
+  padding-left: 2px;
 }
 
 .icon-clear-btn {
-  min-height: 36px;
+  min-height: 34px;
   padding: 0 10px;
   border-radius: 9px;
   font-size: 12px;
@@ -969,18 +978,29 @@ button {
 
 .sticker-cat-tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+
+.sticker-cat-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .sticker-cat-tab {
-  min-height: 36px;
-  padding: 0 9px;
+  flex: 1 0 auto;
+  min-height: 38px;
+  padding: 0 10px;
   border-radius: 9px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-sub);
   background: #f5f0ec;
+  white-space: nowrap;
+  text-align: center;
 }
 
 .sticker-cat-tab.is-active {
@@ -990,8 +1010,21 @@ button {
 
 .sticker-palette-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 204px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 2px;
+}
+
+.sticker-palette-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sticker-palette-grid::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 999px;
 }
 
 .sticker-pick-btn {
@@ -999,10 +1032,10 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 4px;
   min-width: 44px;
-  min-height: 48px;
-  padding: 4px 2px;
+  min-height: 58px;
+  padding: 6px 3px;
   border-radius: 10px;
   border: 1px solid transparent;
   background: #fbf9f7;
@@ -1016,11 +1049,15 @@ button {
 }
 
 .sticker-pick-name {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--text-sub);
-  line-height: 1.1;
+  line-height: 1.15;
+  text-align: center;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 /* ==========================================================================
@@ -1529,6 +1566,7 @@ button {
   .icon-popover {
     left: 0;
     right: auto;
+    width: 344px;
   }
 
   .todo-input {

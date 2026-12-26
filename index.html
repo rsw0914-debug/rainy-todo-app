@@ -206,11 +206,12 @@
                   aria-controls="todoIconPopover"
                 ></button>
                 <div id="todoIconPopover" class="icon-popover" hidden role="dialog" aria-label="아이콘 선택">
-                  <div class="icon-popover-top">
-                    <div id="todoIconCatTabs" class="sticker-cat-tabs"></div>
+                  <div class="icon-popover-head">
+                    <span class="icon-popover-title">아이콘</span>
                     <button type="button" id="btnTodoIconNone" class="icon-clear-btn">없음</button>
                   </div>
-                  <div id="todoIconGrid" class="sticker-palette-grid"></div>
+                  <div id="todoIconCatTabs" class="sticker-cat-tabs" role="tablist" aria-label="아이콘 카테고리"></div>
+                  <div id="todoIconGrid" class="sticker-palette-grid" role="tabpanel"></div>
                 </div>
               </div>
             </div>
